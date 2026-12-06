@@ -1,159 +1,145 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { Space_Grotesk } from 'next/font/google';
+import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import { CookieNoticeTrigger } from '@/components/CookieNotice';
-import { ArrowUpRight, Check, Plus, Minus, Zap, Smartphone, Target, PenTool, Search, BarChart3, MessageCircle, Star, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 import './lp.css';
 
-const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-display' });
+const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['400', '600', '700'], variable: '--f-display' });
+const body = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--f-body' });
 
-const whatsappNumber = '5585991376560';
-const wa = (msg: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
-const whatsapp = wa('Olá, Pedro! Vim pelo site e quero uma landing page premium.');
+const wa = (msg: string) => `https://wa.me/5585991376560?text=${encodeURIComponent(msg)}`;
+const whatsapp = wa('Olá, Pedro! Vim pelo site e quero uma landing page.');
 
-const pains = [
-  'Você paga anúncio e manda o clique para o link da bio.',
-  'Seu site é lento, feio no celular ou feito em template genérico.',
-  'O visitante entra, não entende a oferta e vai embora.',
+const included = [
+  ['Design feito para a sua marca', 'Nada de template comprado. Cada página nasce do seu público, da sua oferta e do seu jeito de falar.'],
+  ['Texto que leva até o clique', 'A ordem das seções responde às dúvidas do visitante antes que ele desista: o que é, por que confiar, quanto custa, como começar.'],
+  ['Rápida no 4G', 'Código leve, imagens otimizadas. Página que abre rápido custa menos por clique e perde menos gente no caminho.'],
+  ['Pensada primeiro para o celular', 'É de lá que vem quase todo o tráfego do Instagram. O desktop é adaptado depois, não o contrário.'],
+  ['Pronta para anunciar', 'Pixel da Meta e evento de conversão no botão do WhatsApp já instalados. Você sabe qual anúncio trouxe cada conversa.'],
+  ['No ar com o seu domínio', 'Publicação, domínio, metadados para o Google e prévia bonita quando o link é compartilhado.'],
 ];
 
-const benefits = [
-  { icon: PenTool, color: 'pink', title: 'Design exclusivo', text: 'Zero template. Visual criado para a sua marca, que passa autoridade no primeiro segundo.' },
-  { icon: Target, color: 'lime', title: 'Copy que converte', text: 'Título, prova, oferta e CTA na ordem certa para levar o visitante até o WhatsApp.' },
-  { icon: Zap, color: 'violet', title: 'Absurdamente rápida', text: 'Código moderno e leve. Página rápida = anúncio mais barato e menos desistência.' },
-  { icon: Smartphone, color: 'orange', title: 'Feita para o celular', text: 'Mais de 80% do tráfego da Meta é mobile. Desenhamos primeiro para a tela pequena.' },
-  { icon: BarChart3, color: 'pink', title: 'Pronta para anúncios', text: 'Pixel da Meta e eventos de conversão instalados. Você mede cada lead.' },
-  { icon: Search, color: 'lime', title: 'SEO e domínio', text: 'Publicação, domínio próprio e configuração para aparecer no Google.' },
+const work = [
+  { name: 'PlotTher', what: 'Site institucional com SEO e domínio próprio', url: 'https://plotther.com.br' },
+  { name: 'Jr. Zezinho', what: 'Landing page de serviços com contato direto', url: 'https://devpedrocrisostomo.github.io/lpjrzezinho/' },
+  { name: 'SalesMind', what: 'Página de produto para um SaaS de atendimento com IA', url: 'https://devpedrocrisostomo.github.io/salesmind/' },
 ];
 
-const niches = ['Infoprodutores', 'Mentores', 'Advogados', 'Clínicas', 'Psicólogos', 'Estúdios', 'SaaS', 'Consultorias', 'Restaurantes', 'Personal trainers'];
+const steps = [
+  ['Conversa', 'Uns 20 minutos no WhatsApp ou em chamada para entender sua oferta e quem compra de você.'],
+  ['Estrutura e texto', 'Você recebe o roteiro da página, seção por seção, para aprovar antes do design.'],
+  ['Design e código', 'Primeira versão em poucos dias, com link de prévia para ver no seu celular.'],
+  ['Publicação', 'Domínio, pixel e WhatsApp configurados. A página fica pronta para receber anúncios.'],
+];
 
 const plans = [
-  { name: 'Essencial', price: '697', tag: 'Para começar', items: ['Até 5 seções', 'Design responsivo premium', 'Botão de WhatsApp', 'Publicação inclusa', 'Entrega em 5 dias úteis'], featured: false },
-  { name: 'Premium', price: '1.197', tag: '🔥 Mais escolhido', items: ['Até 10 seções', 'Copy estratégica inclusa', 'Animações e identidade exclusiva', 'Pixel da Meta + eventos', 'SEO + domínio', '2 rodadas de ajustes', 'Entrega em 7 dias úteis'], featured: true },
-  { name: 'Premium+', price: '1.497', tag: 'Para escalar', items: ['Tudo do Premium', 'Versão A/B para testes', 'Página de obrigado rastreada', 'Integração com CRM', '30 dias de suporte'], featured: false },
-];
-
-const portfolio = [
-  { name: 'PlotTher', type: 'Site institucional', url: 'https://plotther.com.br', color: 'violet' },
-  { name: 'Jr. Zezinho', type: 'Landing page de serviços', url: 'https://devpedrocrisostomo.github.io/lpjrzezinho/', color: 'pink' },
-  { name: 'SalesMind', type: 'Página de produto SaaS', url: 'https://devpedrocrisostomo.github.io/salesmind/', color: 'lime' },
+  { name: 'Essencial', price: '697', for: 'Para quem precisa sair do link na bio.', items: ['Até 5 seções', 'Você envia os textos', 'Botão de WhatsApp', 'Publicação inclusa', 'Entrega em 5 dias úteis'] },
+  { name: 'Premium', price: '1.197', for: 'Para quem vai anunciar e quer cada clique contando.', items: ['Até 10 seções', 'Texto de vendas escrito por nós', 'Identidade visual exclusiva', 'Pixel da Meta e conversões', 'SEO e domínio', '2 rodadas de ajustes', 'Entrega em 7 dias úteis'], featured: true },
+  { name: 'Premium+', price: '1.497', for: 'Para quem já anuncia e quer testar e escalar.', items: ['Tudo do Premium', 'Segunda versão para teste A/B', 'Página de obrigado rastreada', 'Integração com CRM', '30 dias de suporte'] },
 ];
 
 const faq = [
-  ['Quanto tempo leva?', 'De 5 a 7 dias úteis, conforme o plano, a partir do recebimento das informações do seu negócio.'],
-  ['Preciso ter os textos prontos?', 'Não. Nos planos Premium e Premium+ a copy é feita por nós a partir de uma conversa sobre sua oferta.'],
-  ['Hospedagem e domínio estão inclusos?', 'A publicação está inclusa, em hospedagem moderna e gratuita. O domínio (.com.br) fica no seu nome, com custo anual à parte.'],
-  ['Como funciona o pagamento?', '50% para começar e 50% na entrega, via Pix. Também dá para parcelar no cartão.'],
-  ['E se eu quiser mudar algo depois?', 'Os planos têm rodadas de ajustes. Depois da entrega, alterações pontuais saem com orçamento rápido.'],
+  ['Quanto tempo leva?', 'De 5 a 7 dias úteis, conforme o plano, contados a partir do momento em que recebo as informações do seu negócio.'],
+  ['Preciso ter os textos prontos?', 'No Essencial, sim. No Premium e no Premium+ eu escrevo a partir da nossa conversa e você aprova antes do design.'],
+  ['Hospedagem e domínio estão inclusos?', 'A publicação está inclusa, numa hospedagem moderna sem mensalidade. O domínio fica registrado no seu nome, com custo anual à parte (um .com.br sai por cerca de R$40 por ano).'],
+  ['Como é o pagamento?', 'Metade para começar e metade na entrega, por Pix. Também dá para parcelar no cartão.'],
+  ['E se eu quiser mudar algo depois?', 'Os planos incluem rodadas de ajuste. Depois da entrega, mudanças pontuais saem com orçamento rápido pelo WhatsApp.'],
 ];
 
 export default function Home() {
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
-
-  return <main className={`lp ${display.variable}`}>
+  return <main className={`lp ${display.variable} ${body.variable}`}>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <header className="lp-header"><div className="lp-wrap lp-nav">
-      <a href="#inicio" className="lp-logo" aria-label="PC Solutions, início">PC<span>.</span>pages</a>
-      <nav aria-label="Navegação principal"><a href="#beneficios">Benefícios</a><a href="#portfolio">Portfólio</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
-      <a className="lp-btn lp-btn-small" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-nav">Orçamento <ArrowUpRight size={16} /></a>
+    <header className="top"><div className="wrap top-in">
+      <a href="#inicio" className="logo" aria-label="PC Solutions, início">PC Solutions</a>
+      <nav aria-label="Navegação principal"><a href="#incluso">O que está incluso</a><a href="#trabalhos">Trabalhos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+      <a className="btn btn-sm" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-nav">Pedir orçamento</a>
     </div></header>
 
-    <section className="lp-hero" id="inicio">
-      <div className="lp-blob lp-blob-1" aria-hidden="true" /><div className="lp-blob lp-blob-2" aria-hidden="true" /><div className="lp-blob lp-blob-3" aria-hidden="true" />
-      <div className="lp-wrap lp-hero-grid">
-        <div id="conteudo" tabIndex={-1}>
-          <span className="lp-badge"><Sparkles size={14} /> Agenda aberta para dezembro</span>
-          <h1>Landing pages que <mark>vendem</mark> enquanto você dorme.</h1>
-          <p className="lp-lead">Páginas premium, rápidas e prontas para anúncios na Meta. Design exclusivo, copy estratégica e entrega em até 7 dias.</p>
-          <div className="lp-actions">
-            <a className="lp-btn lp-btn-big" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-hero">Quero minha landing page <ArrowUpRight size={20} /></a>
-            <a className="lp-link" href="#planos">A partir de <strong>R$697</strong> →</a>
+    <section className="hero" id="inicio"><div className="wrap">
+      <div className="hero-copy" id="conteudo" tabIndex={-1}>
+        <h1>Landing pages para quem anuncia e precisa que o clique vire cliente.</h1>
+        <div className="hero-side">
+          <p>Eu desenho, escrevo e publico páginas sob medida para experts, profissionais liberais e pequenos negócios. Prontas para a Meta, no ar em até 7 dias.</p>
+          <div className="hero-actions">
+            <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-hero">Conversar no WhatsApp</a>
+            <a className="quiet" href="#planos">Ver planos, a partir de R$697</a>
           </div>
-          <ul className="lp-checks"><li><Check size={16} /> Entrega em 7 dias</li><li><Check size={16} /> Sem template</li><li><Check size={16} /> Pagamento 50/50</li></ul>
-        </div>
-
-        <div className="lp-mock" aria-hidden="true">
-          <div className="lp-mock-window">
-            <div className="lp-mock-bar"><i /><i /><i /><span>seunegocio.com.br</span></div>
-            <div className="lp-mock-body">
-              <b className="lp-mock-pill" />
-              <b className="lp-mock-title" /><b className="lp-mock-title short" />
-              <b className="lp-mock-text" /><b className="lp-mock-text" />
-              <b className="lp-mock-cta" />
-              <div className="lp-mock-cards"><b /><b /><b /></div>
-            </div>
-          </div>
-          <div className="lp-float lp-float-1"><MessageCircle size={18} /> <span><strong>+38</strong> conversas hoje</span></div>
-          <div className="lp-float lp-float-2"><Zap size={18} /> <span>Carrega em <strong>0,9s</strong></span></div>
-          <div className="lp-float lp-float-3"><Star size={16} fill="currentColor" /><Star size={16} fill="currentColor" /><Star size={16} fill="currentColor" /><Star size={16} fill="currentColor" /><Star size={16} fill="currentColor" /></div>
         </div>
       </div>
-    </section>
 
-    <div className="lp-marquee" aria-label="Nichos atendidos"><div className="lp-marquee-track">{[...niches, ...niches].map((n, i) => <span key={i}>{n} <i>✦</i></span>)}</div></div>
-
-    <section className="lp-section lp-pain"><div className="lp-wrap lp-pain-grid">
-      <div><span className="lp-kicker">O problema</span><h2>Anúncio bom + página ruim = <mark className="pink">dinheiro jogado fora.</mark></h2></div>
-      <ul>{pains.map(p => <li key={p}><span>✕</span>{p}</li>)}</ul>
+      <figure className="anatomy" aria-label="Ilustração das partes de uma landing page que converte">
+        <div className="sheet">
+          <div className="sheet-bar"><i /><i /><i /><span>suamarca.com.br</span></div>
+          <div className="sheet-hero">
+            <div><b className="ln w70 thick" /><b className="ln w50 thick" /><b className="ln w80" /><b className="ln w60" /><b className="pill" /></div>
+            <div className="ph" />
+          </div>
+          <div className="sheet-proof"><b /><b /><b /><b /></div>
+          <div className="sheet-offer"><div className="ph sm" /><div><b className="ln w40 thick" /><b className="ln w70" /><b className="ln w55" /><b className="price" /></div></div>
+        </div>
+        <figcaption className="notes">
+          <span className="note n1"><em>Promessa</em>O que você resolve, dito em uma frase que o cliente entende de primeira.</span>
+          <span className="note n2"><em>Ação</em>Um único botão, sempre visível, que abre o WhatsApp com a mensagem pronta.</span>
+          <span className="note n3"><em>Prova</em>Clientes, números reais e depoimentos logo depois da promessa.</span>
+          <span className="note n4"><em>Oferta</em>Preço e condições claros. Quem chega até aqui está decidindo.</span>
+        </figcaption>
+      </figure>
     </div></section>
 
-    <section className="lp-section" id="beneficios"><div className="lp-wrap">
-      <span className="lp-kicker">A solução</span>
-      <h2 className="lp-h2">Uma página feita para <mark>converter</mark>, não só para ser bonita.</h2>
-      <div className="lp-benefits">{benefits.map(({ icon: Icon, color, title, text }) => <article key={title} className={`lp-card c-${color}`}><span className="lp-icon"><Icon size={24} /></span><h3>{title}</h3><p>{text}</p></article>)}</div>
+    <section className="block" id="incluso"><div className="wrap split">
+      <div className="split-head"><h2>O que vem em toda página</h2><p>Bonita é o mínimo. O trabalho de verdade está nas decisões que fazem o visitante continuar rolando e chamar no WhatsApp.</p></div>
+      <dl className="list">{included.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </div></section>
 
-    <section className="lp-section lp-dark" id="portfolio"><div className="lp-wrap">
-      <span className="lp-kicker">Portfólio</span>
-      <h2 className="lp-h2">Projetos no ar. <mark className="lime">Clique e confira.</mark></h2>
-      <div className="lp-portfolio">{portfolio.map(p => <a key={p.name} className={`lp-work c-${p.color}`} href={p.url} target="_blank" rel="noopener noreferrer"><span>{p.type}</span><h3>{p.name}</h3><ArrowUpRight size={28} /></a>)}</div>
+    <section className="block ink" id="trabalhos"><div className="wrap">
+      <div className="row-head"><h2>Trabalhos no ar</h2><p>Abra, navegue no celular, veja a velocidade. É o melhor jeito de avaliar.</p></div>
+      <ul className="work">{work.map(w => <li key={w.name}><a href={w.url} target="_blank" rel="noopener noreferrer"><span className="work-name">{w.name}</span><span className="work-what">{w.what}</span><ArrowUpRight size={26} strokeWidth={1.5} aria-hidden="true" /></a></li>)}</ul>
     </div></section>
 
-    <section className="lp-section"><div className="lp-wrap">
-      <span className="lp-kicker">Como funciona</span>
-      <h2 className="lp-h2">Do WhatsApp à página no ar em <mark>4 passos.</mark></h2>
-      <ol className="lp-steps">{[['Briefing', '15 minutos de conversa sobre sua oferta e seu cliente.'], ['Estrutura e copy', 'Montamos a jornada da página e os textos de venda.'], ['Design e código', 'Você recebe a prévia e pede os ajustes.'], ['No ar', 'Domínio, pixel e WhatsApp configurados. É só anunciar.']].map(([t, d], i) => <li key={t}><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <section className="block"><div className="wrap split">
+      <div className="split-head"><h2>Como funciona</h2><p>Você acompanha tudo pelo WhatsApp e aprova cada etapa antes da próxima.</p></div>
+      <ol className="steps">{steps.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
     </div></section>
 
-    <section className="lp-section lp-plans-section" id="planos"><div className="lp-wrap">
-      <span className="lp-kicker">Planos</span>
-      <h2 className="lp-h2">Preço fechado. <mark className="pink">Sem surpresa.</mark></h2>
-      <div className="lp-plans">{plans.map(plan => <article key={plan.name} className={`lp-plan ${plan.featured ? 'is-featured' : ''}`}>
-        <span className="lp-plan-tag">{plan.tag}</span>
-        <h3>{plan.name}</h3>
-        <p className="lp-price"><small>R$</small>{plan.price}</p>
-        <ul>{plan.items.map(i => <li key={i}><Check size={16} />{i}</li>)}</ul>
-        <a className="lp-btn" href={wa(`Olá, Pedro! Tenho interesse no plano ${plan.name} de landing page.`)} target="_blank" rel="noopener noreferrer" data-track={`whatsapp-plan-${plan.name}`}>Quero o {plan.name}</a>
+    <section className="block mist" id="planos"><div className="wrap">
+      <div className="row-head"><h2>Planos</h2><p>Preço fechado antes de começar. Metade no início, metade na entrega.</p></div>
+      <div className="plans">{plans.map(p => <article key={p.name} className={`plan${p.featured ? ' featured' : ''}`}>
+        {p.featured && <span className="flag">O mais pedido</span>}
+        <h3>{p.name}</h3>
+        <p className="for">{p.for}</p>
+        <p className="price"><span>R$</span>{p.price}</p>
+        <ul>{p.items.map(i => <li key={i}><Check size={16} strokeWidth={2} aria-hidden="true" />{i}</li>)}</ul>
+        <a className={`btn${p.featured ? '' : ' btn-line'}`} href={wa(`Olá, Pedro! Quero o plano ${p.name} de landing page.`)} target="_blank" rel="noopener noreferrer" data-track={`whatsapp-plan-${p.name}`}>Escolher o {p.name}</a>
       </article>)}</div>
-      <p className="lp-note">Pix 50% no início e 50% na entrega · Parcelamento no cartão</p>
     </div></section>
 
-    <section className="lp-section"><div className="lp-wrap lp-about">
-      <div className="lp-avatar" aria-hidden="true">PC</div>
-      <div><span className="lp-kicker">Quem faz</span><h2 className="lp-h2">Você fala direto com <mark>quem desenvolve.</mark></h2><p>Sou Pedro Crisóstomo, desenvolvedor e consultor de TI em Fortaleza, formado em Análise e Desenvolvimento de Sistemas. Sem intermediário, sem repasse: eu cuido da sua página do briefing até o ar.</p></div>
+    <section className="block"><div className="wrap about">
+      <div className="portrait" aria-hidden="true"><span>PC</span></div>
+      <div>
+        <h2>Quem faz a sua página</h2>
+        <p className="about-lead">Sou Pedro Crisóstomo, desenvolvedor em Fortaleza. Você fala comigo do primeiro áudio até a página no ar, sem atendente e sem repasse para terceiros.</p>
+        <p>Formado em Análise e Desenvolvimento de Sistemas, trabalho com sites, sistemas e automação para pequenas empresas. Gosto de páginas simples, rápidas e honestas, que explicam bem a oferta e deixam o cliente decidir.</p>
+        <a className="quiet" href="https://github.com/devpedrocrisostomo" target="_blank" rel="noopener noreferrer">Ver meu GitHub</a>
+      </div>
     </div></section>
 
-    <section className="lp-section" id="duvidas"><div className="lp-wrap lp-faq">
-      <div><span className="lp-kicker">Dúvidas</span><h2 className="lp-h2">Perguntas <mark className="lime">frequentes.</mark></h2></div>
-      <div>{faq.map(([q, a], i) => <div className="lp-faq-item" key={q}><h3><button type="button" aria-expanded={activeFaq === i} aria-controls={`faq-${i}`} onClick={() => setActiveFaq(activeFaq === i ? null : i)}>{q}{activeFaq === i ? <Minus size={20} /> : <Plus size={20} />}</button></h3><div id={`faq-${i}`} hidden={activeFaq !== i}><p>{a}</p></div></div>)}</div>
+    <section className="block" id="duvidas"><div className="wrap split">
+      <div className="split-head"><h2>Dúvidas comuns</h2><p>Se a sua não estiver aqui, é só perguntar no WhatsApp.</p></div>
+      <div className="faq">{faq.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
     </div></section>
 
-    <section className="lp-cta"><div className="lp-wrap">
-      <h2>Bora colocar sua oferta <br />em uma página à altura?</h2>
-      <p>Mande uma mensagem e receba sua proposta em até 24 horas.</p>
-      <a className="lp-btn lp-btn-big lp-btn-dark" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-footer"><MessageCircle size={22} /> Chamar no WhatsApp</a>
+    <section className="closing"><div className="wrap closing-in">
+      <h2>Me conte o que você vende. Em até 24 horas você recebe a proposta.</h2>
+      <a className="btn btn-light" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-footer"><MessageCircle size={20} aria-hidden="true" /> Conversar no WhatsApp</a>
     </div></section>
 
-    <footer className="lp-footer"><div className="lp-wrap lp-footer-grid">
-      <span className="lp-logo">PC<span>.</span>pages</span>
-      <span>© 2026 PC Solutions · Fortaleza, CE</span>
+    <footer className="foot"><div className="wrap foot-in">
+      <span className="logo">PC Solutions</span>
+      <span>Fortaleza, CE. Atendimento em todo o Brasil.</span>
       <nav aria-label="Informações legais"><Link href="/privacidade">Privacidade</Link><Link href="/cookies">Cookies</Link><Link href="/seguranca">Segurança</Link><CookieNoticeTrigger /></nav>
     </div></footer>
 
-    <a className="lp-wa-float" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" data-track="whatsapp-float"><MessageCircle size={28} /></a>
+    <a className="wa-float" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp" data-track="whatsapp-float"><MessageCircle size={26} /></a>
   </main>;
 }
