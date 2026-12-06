@@ -62,11 +62,11 @@ export default function Home() {
       <a className="btn btn-sm" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-nav">Pedir orçamento</a>
     </div></header>
 
-    <section className="hero" id="inicio"><div className="wrap hero-grid">
-      <div className="hero-copy" id="conteudo" tabIndex={-1}>
+    <section className="phero" id="inicio"><div className="wrap hero-grid">
+      <div className="phero-copy" id="conteudo" tabIndex={-1}>
         <h1>Pare de mandar clique para o link da bio.</h1>
         <p className="lead">Eu crio a landing page do seu negócio: design próprio, texto de venda e pixel da Meta instalado. No ar em até 7 dias, a partir de R$497.</p>
-        <div className="hero-actions">
+        <div className="phero-actions">
           <a className="btn btn-lg" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-hero"><Chat size={20} /> Conversar no WhatsApp</a>
           <a className="quiet" href="#planos">Ver os planos</a>
         </div>

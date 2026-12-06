@@ -32,12 +32,12 @@
 .lp .quiet{font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--gema);padding:10px 0}
 .lp .quiet:hover{text-decoration-color:var(--ink)}
 
-/* hero */
-.lp .hero{padding:72px 0 88px}
+/* phero */
+.lp .phero{padding:72px 0 88px}
 .lp .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
 .lp h1{font-size:clamp(42px,6.2vw,88px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
 .lp .lead{font-size:20px;line-height:1.55;color:var(--steel);max-width:34em;margin-top:28px}
-.lp .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:36px}
+.lp .phero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:36px}
 .lp .hero-hint{margin-top:22px;font-size:14px;color:var(--steel)}
 .lp .hero-demo{display:grid;place-items:center;padding-block:8px}
 
@@ -214,10 +214,10 @@
 .lp .wa-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--ink),0 12px 24px -8px rgba(0,0,0,.5);transition:transform .15s}
 .lp .wa-float:hover{transform:scale(1.07)}
 
-/* entrada única do hero */
+/* entrada única do phero */
 @media (prefers-reduced-motion:no-preference){
-  .lp .hero-copy>*{animation:lp-in .7s cubic-bezier(.2,.7,.2,1) both}
-  .lp .hero-copy>:nth-child(2){animation-delay:.08s}.lp .hero-copy>:nth-child(3){animation-delay:.16s}.lp .hero-copy>:nth-child(4){animation-delay:.24s}
+  .lp .phero-copy>*{animation:lp-in .7s cubic-bezier(.2,.7,.2,1) both}
+  .lp .phero-copy>:nth-child(2){animation-delay:.08s}.lp .phero-copy>:nth-child(3){animation-delay:.16s}.lp .phero-copy>:nth-child(4){animation-delay:.24s}
   @keyframes lp-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.lp *{transition:none!important;scroll-behavior:auto}}
@@ -239,7 +239,7 @@
 @media(max-width:760px){
   .lp{font-size:16px}
   .lp .top nav{display:none}
-  .lp .hero{padding:44px 0 64px}
+  .lp .phero{padding:44px 0 64px}
   .lp .lead{font-size:18px}
   .lp .btn-lg{width:100%}
   .lp .block{padding:76px 0}
