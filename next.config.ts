@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   ...(isGithubPages
     ? { output: 'export' as const, trailingSlash: true }
-    : { async headers() { return [{ source: '/(.*)', headers: securityHeaders }]; } }),
+    : { async headers() { return [{ source: '/(.*)', headers: securityHeaders }, { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }, { key: 'Service-Worker-Allowed', value: '/' }] }]; } }),
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
 };
 
