@@ -7,17 +7,17 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export const metadata: Metadata = {
   ...(process.env.NEXT_PUBLIC_SITE_URL ? { metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL), alternates: { canonical: `${basePath}/` } } : {}),
-  title: 'PC Solutions | Software, IA, Automação e Dados',
-  description: 'Consultoria em tecnologia liderada por Pedro Crisóstomo. Software, inteligência artificial, automação, dados e soluções digitais para negócios.',
+  title: 'Landing Pages Premium | PC Solutions',
+  description: 'Landing pages profissionais, rápidas e prontas para anúncios. Design exclusivo, copy estratégica e entrega em até 7 dias. A partir de R$697.',
   applicationName: 'PC Solutions',
-  keywords: ['PC Solutions', 'Pedro Crisóstomo', 'software', 'inteligência artificial', 'automação', 'dados', 'consultoria em TI', 'Fortaleza'],
+  keywords: ['landing page', 'landing page profissional', 'criação de landing page', 'página de vendas', 'PC Solutions', 'Pedro Crisóstomo', 'Fortaleza'],
   openGraph: {
     type: 'website', locale: 'pt_BR', siteName: 'PC Solutions',
-    title: 'PC Solutions | Tecnologia que transforma negócios',
-    description: 'Software, IA, automação, dados e consultoria em TI com Pedro Crisóstomo.',
+    title: 'Landing Pages Premium que vendem | PC Solutions',
+    description: 'Landing pages premium a partir de R$697, prontas para Meta, Google e TikTok Ads.',
     ...(process.env.NEXT_PUBLIC_SITE_URL ? { images: [{ url: `${basePath}/icons/icon-512.png`, width: 512, height: 512, alt: 'Marca PC Solutions' }] } : {}),
   },
-  twitter: { card: 'summary', title: 'PC Solutions', description: 'Software, IA, automação, dados e consultoria em TI.' },
+  twitter: { card: 'summary', title: 'Landing Pages Premium | PC Solutions', description: 'Landing pages profissionais prontas para anúncios.' },
   manifest: `${basePath}/manifest.webmanifest`,
   appleWebApp: {
     capable: true,
