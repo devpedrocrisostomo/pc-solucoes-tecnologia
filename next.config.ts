@@ -11,12 +11,13 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://www.facebook.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net https://px.ads.linkedin.com https://*.tiktok.com",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}`,
-  `connect-src 'self'${isDevelopment ? ' ws: wss:' : ''}`,
+  `script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://analytics.tiktok.com https://snap.licdn.com${isDevelopment ? " 'unsafe-eval'" : ''}`,
+  `connect-src 'self' https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net https://analytics.tiktok.com https://px.ads.linkedin.com${isDevelopment ? ' ws: wss:' : ''}`,
   "worker-src 'self' blob:",
+  "frame-src https://www.googletagmanager.com https://td.doubleclick.net",
   "manifest-src 'self'",
 ].join('; ');
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { CookieNotice } from '@/components/CookieNotice';
+import { Analytics } from '@/components/Analytics';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ServiceWorkerRegister />
         {children}
         <CookieNotice />
+        <Analytics />
       </body>
     </html>
   );
