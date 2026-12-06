@@ -160,3 +160,5 @@
   .lp .sheet-hero{padding:20px 16px}
   .lp .btn:not(.btn-sm){width:100%;justify-content:center}
 }
+.pcp-logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display),system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;font-size:20px;color:var(--ink)}
+.pcp-logo svg{flex-shrink:0}

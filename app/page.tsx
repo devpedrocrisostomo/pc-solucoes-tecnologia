@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import { CookieNoticeTrigger } from '@/components/CookieNotice';
 import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
+import { PcPagesLogo } from '@/components/PcPagesLogo';
 import './lp.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['400', '600', '700'], variable: '--f-display' });
@@ -33,9 +34,9 @@ const steps = [
 ];
 
 const plans = [
-  { name: 'Essencial', price: '697', for: 'Para quem precisa sair do link na bio.', items: ['Até 5 seções', 'Você envia os textos', 'Botão de WhatsApp', 'Publicação inclusa', 'Entrega em 5 dias úteis'] },
-  { name: 'Premium', price: '1.197', for: 'Para quem vai anunciar e quer cada clique contando.', items: ['Até 10 seções', 'Texto de vendas escrito por nós', 'Identidade visual exclusiva', 'Pixel da Meta e conversões', 'SEO e domínio', '2 rodadas de ajustes', 'Entrega em 7 dias úteis'], featured: true },
-  { name: 'Premium+', price: '1.497', for: 'Para quem já anuncia e quer testar e escalar.', items: ['Tudo do Premium', 'Segunda versão para teste A/B', 'Página de obrigado rastreada', 'Integração com CRM', '30 dias de suporte'] },
+  { name: 'Essencial', price: '497', for: 'Para quem precisa sair do link na bio.', items: ['Até 5 seções', 'Você envia os textos', 'Botão de WhatsApp', 'Publicação inclusa', 'Entrega em 5 dias úteis'] },
+  { name: 'Premium', price: '797', for: 'Para quem vai anunciar e quer cada clique contando.', items: ['Até 10 seções', 'Texto de vendas escrito por nós', 'Identidade visual exclusiva', 'Pixel da Meta e conversões', 'SEO e domínio', '2 rodadas de ajustes', 'Entrega em 7 dias úteis'], featured: true },
+  { name: 'Premium+', price: '1.197', for: 'Para quem já anuncia e quer testar e escalar.', items: ['Tudo do Premium', 'Segunda versão para teste A/B', 'Página de obrigado rastreada', 'Integração com CRM', '30 dias de suporte'] },
 ];
 
 const faq = [
@@ -51,7 +52,7 @@ export default function Home() {
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header className="top"><div className="wrap top-in">
-      <a href="#inicio" className="logo" aria-label="PC Solutions, início">PC Solutions</a>
+      <a href="#inicio" className="logo" aria-label="PC Pages, início"><PcPagesLogo /></a>
       <nav aria-label="Navegação principal"><a href="#incluso">O que está incluso</a><a href="#trabalhos">Trabalhos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
       <a className="btn btn-sm" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-nav">Pedir orçamento</a>
     </div></header>
@@ -63,7 +64,7 @@ export default function Home() {
           <p>Eu desenho, escrevo e publico páginas sob medida para experts, profissionais liberais e pequenos negócios. Prontas para a Meta, no ar em até 7 dias.</p>
           <div className="hero-actions">
             <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp-hero">Conversar no WhatsApp</a>
-            <a className="quiet" href="#planos">Ver planos, a partir de R$697</a>
+            <a className="quiet" href="#planos">Ver planos, a partir de R$497</a>
           </div>
         </div>
       </div>
@@ -135,8 +136,8 @@ export default function Home() {
     </div></section>
 
     <footer className="foot"><div className="wrap foot-in">
-      <span className="logo">PC Solutions</span>
-      <span>Fortaleza, CE. Atendimento em todo o Brasil.</span>
+      <span className="logo"><PcPagesLogo size={26} /></span>
+      <span>PC Pages é um serviço da PC Solutions. Fortaleza, CE, atendendo todo o Brasil.</span>
       <nav aria-label="Informações legais"><Link href="/privacidade">Privacidade</Link><Link href="/cookies">Cookies</Link><Link href="/seguranca">Segurança</Link><CookieNoticeTrigger /></nav>
     </div></footer>
 
