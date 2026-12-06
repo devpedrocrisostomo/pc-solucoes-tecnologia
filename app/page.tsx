@@ -3,7 +3,6 @@ import { CookieNoticeTrigger } from '@/components/CookieNotice';
 import { PcPagesLogo } from '@/components/PcPagesLogo';
 import { BeforeAfter } from '@/components/lp/BeforeAfter';
 import { Anatomy } from '@/components/lp/Anatomy';
-import { InstallButton } from '@/components/lp/InstallButton';
 import { Arrow, Check, Chat } from '@/components/lp/Icons';
 import './lp.css';
 
@@ -164,7 +163,7 @@ export default function Home() {
     <footer className="foot"><div className="wrap foot-in">
       <span className="logo"><PcPagesLogo size={26} light /></span>
       <span>PC Pages é um serviço da PC Solutions. Fortaleza, CE, atendendo todo o Brasil.</span>
-      <nav aria-label="Informações legais"><Link href="/privacidade">Privacidade</Link><Link href="/cookies">Cookies</Link><Link href="/seguranca">Segurança</Link><CookieNoticeTrigger /><InstallButton /></nav>
+      <nav aria-label="Informações legais"><Link href="/privacidade">Privacidade</Link><Link href="/cookies">Cookies</Link><Link href="/seguranca">Segurança</Link><CookieNoticeTrigger /></nav>
     </div></footer>
 
     <a className="wa-float" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp" data-track="whatsapp-float"><Chat size={28} /></a>
